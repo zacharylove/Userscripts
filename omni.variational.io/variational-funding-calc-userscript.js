@@ -223,8 +223,8 @@
         const msUntilNextMinute = 60000 - (now.getSeconds() * 1000 + now.getMilliseconds());
 
         setTimeout(() => {
-            // 1. Execute your function
-            task();
+            // 1. Wait 500ms for page values to update, then execute
+            setTimeout(task, 500);
 
             // 2. Reschedule for the next minute to prevent drift
             scheduleOnTheMinute(task);
