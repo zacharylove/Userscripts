@@ -5,6 +5,7 @@
 // @description  Adds Total PnL to the Variational Portfolio page & header (does not include refunds)
 // @author       inco
 // @match        https://omni.variational.io/*
+// @icon         https://www.google.com/s2/favicons?sz=64&domain=variational.io
 // @grant        none
 // ==/UserScript==
 
