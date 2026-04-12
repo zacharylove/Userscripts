@@ -1,5 +1,7 @@
+// NOTE: Variational removed the API endpoints corresponding to open interest, so this userscript no longer works.
+
 // ==UserScript==
-// @name         Variational Open Interest
+// @name         Variational Open Interest (OBSOLETE)
 // @namespace    variational-tools
 // @version      2026-03-13
 // @description  Adds long/short open interest breakdown to the Variational header
@@ -9,13 +11,13 @@
 // @grant        none
 // ==/UserScript==
 
-(function() {
+(function () {
     'use strict';
 
     // Intercept window.fetch to piggyback off the page's own open interest queries.
     // We clone the response so the page still receives it unmodified.
     const originalFetch = window.fetch;
-    window.fetch = async function(...args) {
+    window.fetch = async function (...args) {
         const response = await originalFetch.apply(this, args);
         const url = typeof args[0] === 'string' ? args[0] : (args[0] instanceof Request ? args[0].url : '');
         if (url.includes('/api/metadata/open_interest')) {
@@ -23,7 +25,7 @@
                 if (data.long_qty != null && data.short_qty != null) {
                     updateOpenInterestDisplay(data.long_qty, data.short_qty);
                 }
-            }).catch(() => {});
+            }).catch(() => { });
         }
         return response;
     };
